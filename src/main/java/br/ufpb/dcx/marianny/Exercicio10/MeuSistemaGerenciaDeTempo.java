@@ -18,8 +18,8 @@ public class MeuSistemaGerenciaDeTempo implements SistemaGerenciaDeTempo {
 
 
     @Override
-    public void cadastrarTarefa(String descricao, String categoria, int tempoEmMinutos, int tempoCategoriaEmMinutos) {
-        Tarefa tarefa = new Tarefa (descricao, categoria, tempoEmMinutos,tempoCategoriaEmMinutos);
+    public void cadastrarTarefa(String descricao, String categoria, int tempoEmMinutos) {
+        Tarefa tarefa = new Tarefa (descricao, categoria, tempoEmMinutos);
         this.tarefas.add(tarefa);
 
     }
@@ -41,23 +41,32 @@ public class MeuSistemaGerenciaDeTempo implements SistemaGerenciaDeTempo {
 
     @Override
     public int calcularTempoTotalDeTarefasDaCategoria(String categoriaTarefa) {
-        int contTempoCategoria = 0;
-        for (Tarefa c :this.tarefas){
-            if (c.getCategoria().equals(categoriaTarefa)){
-                contTempoCategoria += c.tempoCategoriaEmMinutos();
-            }
-        }
-        return contTempoCategoria;
-    }
 
-    @Override
-    public int calcularTempoTotalDeTarefasComDescricao(String descricaoTarefa) {
         return 0;
     }
 
     @Override
+    public int calcularTempoTotalDeTarefasComDescricao(String descricaoTarefa) {
+        int contTempoCategoria = 0;
+        for (Tarefa c :this.tarefas){
+            if (c.getDescricao().equals(descricaoTarefa)){
+                contTempoCategoria += c.getTempoTarefaEmMinutos();
+            }
+        }
+        return contTempoCategoria;
+
+    }
+
+    @Override
     public List<Tarefa> pesquisarTarefasPorDescricao(String descricao) {
-        return List.of();
+        List<Tarefa> tarefaCategoriaEstudo = new ArrayList<>();
+        for (Tarefa c :this.tarefas){
+            if(c.getDescricao().equals(descricao)){
+
+                tarefaCategoriaEstudo.add(c);
+            }
+        }
+        return tarefaCategoriaEstudo;
     }
 }
 
