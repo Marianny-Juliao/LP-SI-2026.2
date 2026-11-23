@@ -12,6 +12,7 @@ public class Contato {
     }
 
     public Contato() {
+
         this("", new Endereco(),"");
     }
 
