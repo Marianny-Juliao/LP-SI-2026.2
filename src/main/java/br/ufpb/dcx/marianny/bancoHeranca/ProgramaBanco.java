@@ -4,7 +4,7 @@ import java.util.LinkedList;
 
 public class ProgramaBanco {
     public static void main(String[] args) {
-        SistemaBanco meuBanco = new BancoList("Blue's Bank", "123/456",
+        SistemaBanco meuBanco = new BancoList("Mari's Bank", "123/456",
                 new LinkedList<Conta>());
         Conta contaUm = new ContaEspecial("434454-74", "333-9",
                 "44-3", 0.0,  300.00);
