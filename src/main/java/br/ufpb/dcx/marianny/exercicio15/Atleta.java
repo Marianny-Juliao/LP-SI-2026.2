@@ -11,11 +11,17 @@ public class Atleta {
         this.codigo = codigo;
         this.idade = idade;
         this.telefones = telefones;
+
+    }
+    public void cadastraTelefone(Telefone tel) {
+        this.telefones.add(tel);
     }
     public int getIdade(){
+
         return this.idade;
     }
     public String getCodigo(){
+
         return this.codigo;
     }
 

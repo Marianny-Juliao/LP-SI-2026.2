@@ -10,4 +10,17 @@ public class Telefone {
         this.numero = numero;
         this.tipo = tipo;
     }
+
+public String getDdd() {
+    return this.DDD;
+}
+
+public String getNumero() {
+    return this.numero;
+}
+
+public String getTipo() {
+    return this.tipo;
+}
+
 }
